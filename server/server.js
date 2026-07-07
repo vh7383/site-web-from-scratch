@@ -28,7 +28,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const PORT = 3000;
+// process.env.PORT permet de choisir le port depuis l'extérieur (utile en
+// hébergement, ou quand le port 3000 est déjà pris sur ta machine) ; sinon
+// on retombe sur 3000 par défaut.
+const PORT = process.env.PORT || 3000;
 
 // -------------------------------------------------------------------
 // 1. FICHIERS STATIQUES
