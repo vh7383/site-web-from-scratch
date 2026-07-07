@@ -1,0 +1,160 @@
+/*
+  ÉTAPE 2 : LE CSS — L'APPARENCE
+
+  Le CSS décrit comment le contenu HTML doit être PRÉSENTÉ : couleurs,
+  espacements, tailles, disposition (layout), réactivité selon la taille
+  d'écran (responsive).
+
+  Structure de ce fichier : on part du général (reset, variables) vers le
+  particulier (chaque section de la page), un peu comme le HTML se lit de
+  haut en bas.
+*/
+
+/* ---------------------------------------------------------------------
+   1. VARIABLES CSS
+   On centralise les valeurs qu'on réutilise (couleurs, espacements).
+   Ça évite de les répéter partout et facilite les changements globaux.
+   ------------------------------------------------------------------- */
+:root {
+  --couleur-primaire: #2b6cb0;
+  --couleur-texte: #1a202c;
+  --couleur-fond: #f7fafc;
+  --couleur-bordure: #e2e8f0;
+  --espacement: 1rem;
+  --largeur-max-contenu: 800px;
+}
+
+/* ---------------------------------------------------------------------
+   2. RESET / BASE
+   Les navigateurs appliquent des styles par défaut différents les uns
+   des autres (marges, tailles de police...). On uniformise un minimum.
+   ------------------------------------------------------------------- */
+* {
+  /* box-sizing: border-box → padding et bordure sont INCLUS dans la
+     largeur/hauteur qu'on définit, au lieu de s'y ajouter.
+     C'est le comportement que 99% des développeurs préfèrent. */
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--couleur-texte);
+  background-color: var(--couleur-fond);
+  line-height: 1.6; /* espace entre les lignes de texte, pour la lisibilité */
+}
+
+/* ---------------------------------------------------------------------
+   3. EN-TÊTE
+   ------------------------------------------------------------------- */
+.site-header {
+  background-color: var(--couleur-primaire);
+  color: white;
+  padding: var(--espacement);
+}
+
+.site-header h1 {
+  margin: 0 0 0.5rem 0;
+}
+
+.site-header nav ul {
+  /* Une <ul> de navigation : on retire les puces et on aligne en ligne
+     plutôt qu'en colonne (comportement par défaut d'une liste). */
+  list-style: none;
+  display: flex;      /* flexbox : aligne les enfants sur un axe */
+  gap: 1.5rem;         /* espace entre chaque lien, sans marges manuelles */
+  padding: 0;
+  margin: 0;
+}
+
+.site-header a {
+  color: white;
+  text-decoration: none;
+}
+
+.site-header a:hover {
+  text-decoration: underline;
+}
+
+/* ---------------------------------------------------------------------
+   4. CONTENU PRINCIPAL
+   On limite la largeur de lecture et on centre le bloc : un texte trop
+   large sur un grand écran est difficile à lire.
+   ------------------------------------------------------------------- */
+main {
+  max-width: var(--largeur-max-contenu);
+  margin: 0 auto;       /* centre horizontalement */
+  padding: 2rem var(--espacement);
+}
+
+section {
+  margin-bottom: 2.5rem;
+}
+
+section h2 {
+  border-bottom: 2px solid var(--couleur-bordure);
+  padding-bottom: 0.5rem;
+}
+
+/* ---------------------------------------------------------------------
+   5. FORMULAIRE
+   ------------------------------------------------------------------- */
+#greeting-form {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap; /* passe à la ligne sur petit écran plutôt que déborder */
+  align-items: center;
+}
+
+#greeting-form input {
+  padding: 0.5rem;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 4px;
+  flex: 1;             /* prend l'espace disponible */
+  min-width: 150px;
+}
+
+#greeting-form button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--couleur-primaire);
+  color: white;
+  cursor: pointer;
+}
+
+#greeting-form button:hover {
+  opacity: 0.9;
+}
+
+#greeting-output {
+  font-weight: bold;
+  color: var(--couleur-primaire);
+}
+
+/* ---------------------------------------------------------------------
+   6. PIED DE PAGE
+   ------------------------------------------------------------------- */
+footer {
+  text-align: center;
+  padding: var(--espacement);
+  color: #718096;
+  font-size: 0.9rem;
+}
+
+/* ---------------------------------------------------------------------
+   7. RESPONSIVE
+   Une "media query" applique des styles UNIQUEMENT si la condition est
+   vraie (ici : largeur d'écran inférieure à 600px, typiquement mobile).
+   ------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  .site-header nav ul {
+    flex-direction: column; /* les liens passent en colonne sur mobile */
+    gap: 0.5rem;
+  }
+
+  #greeting-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

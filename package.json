@@ -1,0 +1,13 @@
+{
+  "name": "site-web-from-scratch",
+  "version": "1.0.0",
+  "description": "Depot pedagogique : construire un site web from scratch (HTML/CSS/JS + petit serveur Node)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server/server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

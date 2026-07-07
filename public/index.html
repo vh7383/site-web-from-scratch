@@ -1,0 +1,92 @@
+<!--
+  ÉTAPE 1 : LE HTML — LA STRUCTURE
+
+  Le HTML décrit le CONTENU et sa STRUCTURE, pas son apparence.
+  Chaque balise a un sens (on appelle ça le HTML "sémantique") : un lecteur
+  d'écran, un moteur de recherche, ou un autre développeur doit pouvoir
+  comprendre la page rien qu'en lisant les balises.
+
+  Règle d'or à ce stade : n'essaie pas de faire joli ici. La mise en forme
+  viendra avec le CSS (étape 2). Ici, on pose juste les fondations.
+-->
+<!doctype html>
+<html lang="fr">
+<head>
+  <!-- Métadonnées : des infos SUR la page, invisibles pour le visiteur -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ↑ Indispensable pour que la page s'adapte aux écrans de mobile -->
+  <title>Mon site from scratch</title>
+
+  <!-- On relie notre feuille de style (étape 2) -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- <header> : l'en-tête de la page (logo, titre, navigation principale) -->
+  <header class="site-header">
+    <h1>Mon site from scratch</h1>
+    <nav>
+      <!-- <nav> : un bloc de liens de navigation -->
+      <ul>
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- <main> : le contenu principal et unique de la page (un seul par page) -->
+  <main>
+
+    <section id="accueil">
+      <h2>Bienvenue</h2>
+      <p>
+        Cette page est construite étape par étape pour apprendre les bases du
+        web : HTML, CSS, puis JavaScript. Ouvre <code>ETAPES.md</code> pour
+        suivre le guide.
+      </p>
+    </section>
+
+    <section id="apropos">
+      <h2>À propos de ce projet</h2>
+      <p>
+        Aucun framework ici : juste les briques natives du navigateur. Le but
+        est de comprendre ce qui se passe vraiment avant d'ajouter des
+        couches d'abstraction.
+      </p>
+    </section>
+
+    <section id="contact">
+      <h2>Dis bonjour</h2>
+      <!-- Ce formulaire sera rendu interactif en JS (étape 3), puis relié
+           à un serveur (étape 4) -->
+      <form id="greeting-form">
+        <label for="name-input">Ton prénom :</label>
+        <input type="text" id="name-input" name="name" placeholder="Ada" required />
+        <button type="submit">Envoyer</button>
+      </form>
+
+      <!-- Zone vide au départ : le JavaScript viendra y écrire un message -->
+      <p id="greeting-output"></p>
+    </section>
+
+  </main>
+
+  <!-- <footer> : le pied de page -->
+  <footer>
+    <p>&copy; 2026 — Projet pédagogique, à modifier librement.</p>
+  </footer>
+
+  <!--
+    On charge notre script JS en bas du body (juste avant la fermeture),
+    pour que le navigateur ait déjà construit toute la page (le DOM) avant
+    que le script n'essaie de le manipuler.
+
+    "defer" est une alternative moderne qui permet de le mettre dans le
+    <head> tout en garantissant qu'il s'exécute après le parsing du HTML.
+    On le laisse ici en bas pour que ce soit visible et pédagogique.
+  -->
+  <script src="js/main.js"></script>
+</body>
+</html>
